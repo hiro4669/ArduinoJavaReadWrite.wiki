@@ -33,12 +33,15 @@ class ViewController: UIViewController, UITableViewDataSource {
             print("nos = \(nos)")
             print("nor = \(nor)")
             let lastIndex:IndexPath = IndexPath(row: nor-1, section: nos-1)
-//            let lastPath:NSIndexPath = NSIndexPath(forRow:nor - 1, inSection:nos - 1)
             
-            tb.scrollToRow(at: lastIndex, at: .bottom, animated: true)
+//            tb.scrollToRow(at: lastIndex, at: .bottom, animated: true)
+            
+            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(200)) {
+                if nor > 0 {
+                    tb.scrollToRow(at: lastIndex, at: .bottom, animated: true)
+                }
+            }
         }
-        
-        
     }
 
     override func viewDidLoad() {
@@ -91,4 +94,6 @@ class ViewController: UIViewController, UITableViewDataSource {
         return cell
     }
 }
+
+
 ```
